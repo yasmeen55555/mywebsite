@@ -1,0 +1,2047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assignment 5 - IE 203 - Yasso Green Inc.</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fff5f8;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 40px;
+    color: #333;
+}
+
+.container {
+    background: white;
+    max-width: 950px;
+    margin: auto;
+    padding: 45px;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        0 4px 12px rgba(0,0,0,.1),
+        0 0 18px rgba(255,180,200,.45),
+        0 0 38px rgba(255,210,225,.3);
+    animation:
+        pageOpen 1.2s ease-out,
+        outsideGlow 3s ease-in-out 1.2s infinite alternate;
+}
+
+@keyframes pageOpen {
+    0% {opacity: 0; transform: scale(.96);}
+    60% {opacity: 1; transform: scale(1.01);}
+    100% {transform: scale(1);}
+}
+
+@keyframes outsideGlow {
+    from {
+        box-shadow:
+            0 4px 12px rgba(0,0,0,.1),
+            0 0 12px rgba(255,180,200,.3),
+            0 0 25px rgba(255,210,225,.2);
+    }
+    to {
+        box-shadow:
+            0 4px 12px rgba(0,0,0,.1),
+            0 0 24px rgba(255,155,190,.6),
+            0 0 48px rgba(255,200,220,.4);
+    }
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border-radius: 13px;
+    pointer-events: none;
+    z-index: 3;
+    animation: innerGlow 2.5s ease-in-out infinite alternate;
+}
+
+@keyframes innerGlow {
+    from {
+        box-shadow:
+            inset 0 0 8px rgba(255,180,200,.3),
+            inset 0 0 18px rgba(255,215,225,.2);
+    }
+    to {
+        box-shadow:
+            inset 0 0 18px rgba(255,150,185,.65),
+            inset 0 0 35px rgba(255,205,220,.45);
+    }
+}
+
+.girly-border {
+    position: absolute;
+    inset: 12px;
+    border: 2px solid #f7ccd8;
+    border-radius: 13px;
+    pointer-events: none;
+    z-index: 2;
+    box-shadow:
+        0 0 7px rgba(255,175,200,.5),
+        inset 0 0 7px rgba(255,200,215,.35);
+}
+
+/* FAIRY LIGHTS */
+
+.fairy-lights {
+    position: absolute;
+    top: 15px;
+    left: 8%;
+    width: 84%;
+    display: flex;
+    justify-content: space-around;
+    pointer-events: none;
+    z-index: 4;
+}
+
+.bulb {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #f5a9bd;
+    box-shadow:
+        0 0 5px #f5a9bd,
+        0 0 12px #ffc6d5,
+        0 0 20px #ffe6ed;
+    animation: lightGlow 1.4s infinite alternate;
+}
+
+.bulb:nth-child(even) {
+    animation-delay: .5s;
+}
+
+.bulb:nth-child(3n) {
+    animation-delay: 1s;
+}
+
+@keyframes lightGlow {
+    from {opacity: .25; transform: scale(.7);}
+    to {opacity: 1; transform: scale(1.5);}
+}
+
+/* DECORATIONS */
+
+.decoration {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.bow {
+    font-size: 38px;
+    animation: bowFloat 4s ease-in-out infinite;
+}
+
+@keyframes bowFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-8px) rotate(5deg);
+    }
+}
+
+.butterfly {
+    font-size: 30px;
+    animation: butterflyFly 5s ease-in-out infinite;
+}
+
+@keyframes butterflyFly {
+    0%, 100% {
+        transform: translate(0,0) rotate(-8deg);
+    }
+    50% {
+        transform: translate(12px,-15px) rotate(8deg);
+    }
+}
+
+.flower {
+    font-size: 28px;
+    animation: flowerFloat 4s ease-in-out infinite;
+}
+
+@keyframes flowerFloat {
+    0%, 100% {
+        transform: rotate(-5deg) scale(1);
+    }
+    50% {
+        transform: rotate(7deg) scale(1.1);
+    }
+}
+
+.heart {
+    color: #efa1b7;
+    text-shadow: 0 0 8px #ffd8e3;
+    animation: heartFloat 3.5s ease-in-out infinite;
+}
+
+@keyframes heartFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-10px) rotate(5deg);
+    }
+}
+
+.sparkle {
+    color: #eaa0b6;
+    animation: glitter 1.3s infinite alternate;
+}
+
+@keyframes glitter {
+    from {
+        opacity: .15;
+        transform: scale(.5) rotate(0);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.4) rotate(25deg);
+    }
+}
+
+.glitter-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #f7b5c7;
+    box-shadow: 0 0 10px #f5a9bd;
+    pointer-events: none;
+    z-index: 1;
+    animation: glitterDot 2s infinite alternate;
+}
+
+@keyframes glitterDot {
+    from {opacity: .2; transform: scale(.6);}
+    to {opacity: 1; transform: scale(1.5);}
+}
+
+/* FALLING HEARTS */
+
+.heart-rain {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1000;
+}
+
+.falling-heart {
+    position: absolute;
+    top: -50px;
+    color: #f19db6;
+    opacity: 0;
+    text-shadow:
+        0 0 5px #ffb9ce,
+        0 0 10px #ffd2df,
+        0 0 18px #ffeaf0;
+    animation: heartFall 5.5s ease-in forwards;
+}
+
+@keyframes heartFall {
+    0% {
+        top: -50px;
+        opacity: 0;
+        transform: rotate(0);
+    }
+    8% {opacity: .9;}
+    30% {
+        transform: translateX(18px) rotate(90deg);
+    }
+    55% {
+        transform: translateX(-15px) rotate(180deg);
+    }
+    80% {
+        transform: translateX(15px) rotate(260deg);
+        opacity: .8;
+    }
+    100% {
+        top: 105vh;
+        opacity: 0;
+        transform: translateX(-8px) rotate(360deg);
+    }
+}
+
+/* PAGE CONTENT */
+
+.page-content {
+    position: relative;
+    z-index: 5;
+}
+
+h1 {
+    text-align: center;
+    color: #b76e79;
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #b76e79;
+    margin-top: 35px;
+}
+
+h3 {
+    color: #6d4c55;
+}
+
+p, li {
+    line-height: 1.7;
+}
+
+.back {
+    display: inline-block;
+    background: #f7d6df;
+    color: #6d4c55;
+    text-decoration: none;
+    padding: 10px 18px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.back:hover {
+    background: #efbdca;
+}
+
+.report-intro {
+    background: #fff5f8;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.report-section {
+    margin: 35px 0;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f7d6df;
+}
+
+.report-section h2 {
+    background: #fff5f8;
+    border-left: 5px solid #e9a9be;
+    padding: 13px 16px;
+    border-radius: 8px;
+}
+
+.figure-placeholder {
+    margin: 26px 0;
+    padding: 24px;
+    border: 2px dashed #e9b7c8;
+    border-radius: 15px;
+    background: #fff8fa;
+    text-align: center;
+}
+
+.figure-placeholder h3 {
+    color: #b76e79;
+    margin-top: 0;
+}
+
+.figure-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 15px auto;
+    border-radius: 10px;
+}
+
+.image-pending {
+    padding: 55px 15px;
+    margin: 18px 0;
+    background: #fff0f5;
+    border: 2px dashed #edb8ca;
+    border-radius: 12px;
+    color: #b76e79;
+    font-weight: bold;
+}
+
+.caption {
+    font-weight: bold;
+    color: #6d4c55;
+}
+
+.description {
+    text-align: left;
+}
+
+.source-info {
+    background: #fff8fa;
+    padding: 15px;
+    border-radius: 10px;
+    line-height: 1.8;
+}
+
+.article-link {
+    color: #b76e79;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+
+.article-link:hover {
+    color: #8f4f5b;
+}
+
+.section-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.section-nav a {
+    background: #f7d6df;
+    color: #6d4c55;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.section-nav a:hover {
+    background: #efbdca;
+}
+
+/* PINK TABLES */
+
+.table-wrapper {
+    overflow-x: auto;
+    margin: 20px 0;
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    line-height: 1.6;
+}
+
+th {
+    background: #f7d6df;
+    color: #6d4c55;
+    padding: 14px;
+    text-align: left;
+    border: 1px solid #e9b7c8;
+}
+
+td {
+    padding: 12px;
+    border: 1px solid #f1d3dd;
+    vertical-align: top;
+}
+
+tr:nth-child(even) {
+    background: #fff5f8;
+}
+
+tr:hover {
+    background: #ffedf3;
+}
+
+.calculation {
+    background: #fff5f8;
+    border: 2px dashed #e9b7c8;
+    border-radius: 12px;
+    padding: 22px;
+    margin: 20px 0;
+    text-align: center;
+    line-height: 1.8;
+}
+
+.result {
+    color: #b76e79;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.flowchart {
+    text-align: center;
+    margin: 25px auto;
+    max-width: 450px;
+}
+
+.flow-step {
+    background: #fff0f5;
+    border: 1px solid #e9b7c8;
+    border-radius: 12px;
+    padding: 15px;
+    color: #6d4c55;
+    font-weight: bold;
+}
+
+.arrow {
+    color: #b76e79;
+    font-size: 26px;
+    padding: 5px;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    align-items: start;
+}
+
+.photo-grid img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    border: 2px solid #f7d6df;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #f7d6df;
+    margin: 30px 0;
+}
+
+.footer {
+    text-align: center;
+    color: #b76e79;
+    padding-top: 25px;
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 15px;
+    }
+
+    .container {
+        padding: 25px;
+    }
+
+    .bow {
+        font-size: 24px;
+    }
+
+    .butterfly, .flower {
+        font-size: 20px;
+    }
+
+    .heart {
+        opacity: .55;
+    }
+
+    .figure-placeholder {
+        padding: 14px;
+    }
+
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    th, td {
+        padding: 9px;
+        font-size: 13px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart-rain" id="heartRain"></div>
+
+<div class="container">
+
+<div class="girly-border"></div>
+
+<div class="fairy-lights" id="fairyLights"></div>
+
+<div id="decorations"></div>
+
+<div class="page-content">
+
+<a class="back" href="index.html">
+    ← Back to Assignments
+</a>
+
+<h1>Assignment 5</h1>
+
+<div class="report-intro">
+
+<h2>3D Printing and Sustainable Manufacturing of a Perfume Bottle Cap</h2>
+
+<p><strong>Yasso Green Inc.</strong></p>
+
+<p>
+<strong>Name:</strong> Yasmeen Mohamed<br>
+<strong>Course:</strong> IE 203 – Computer Graphics<br>
+<strong>Professor:</strong> Paul Ranky<br>
+<strong>Date:</strong> November 30, 2026<br>
+<strong>Selected Option:</strong> Option C – NJIT Makerspace
+</p>
+
+</div>
+
+<div class="section-nav">
+    <a href="#executive-summary">Executive Summary</a>
+    <a href="#design">Product Design</a>
+    <a href="#certificates">Certificates</a>
+    <a href="#pictures">Product Pictures</a>
+    <a href="#lean">Lean Manufacturing</a>
+    <a href="#quality">Quality Control</a>
+    <a href="#sustainability">Sustainability</a>
+    <a href="#waste">Eight Types of Waste</a>
+    <a href="#time">Time Savings</a>
+    <a href="#inventory">Inventory Analysis</a>
+    <a href="#assembly">Assembly Analysis</a>
+    <a href="#conclusion">Conclusion</a>
+    <a href="#articles">Technical Articles</a>
+</div>
+
+<!-- SECTION 1 -->
+
+<section class="report-section" id="executive-summary">
+
+<h2>1. Executive Summary</h2>
+
+<p>This assignment focuses on computer graphics, product design, additive manufacturing, lean manufacturing, quality improvement, and sustainable engineering.</p>
+
+<p>For this project, I selected Option C and manufactured a perfume bottle cap using 3D printing technology at the NJIT Makerspace. This product is directly related to my virtual company, Yasso Green Inc., which specializes in sustainable and refillable perfume bottle manufacturing.</p>
+
+<p>The purpose of this project is to demonstrate how industrial engineers can use computer-aided design and modern manufacturing technologies to develop physical products, reduce waste, improve quality, and increase manufacturing efficiency.</p>
+
+<p>This report also analyzes the manufacturing process, inventory management, product construction, potential manufacturing risks, and opportunities for continuous improvement.</p>
+
+</section>
+
+<!-- SECTION 2 -->
+
+<section class="report-section" id="introduction">
+
+<h2>2. Introduction and Project Objectives</h2>
+
+<p>Computer graphics play an important role in industrial engineering because they allow engineers to visualize, develop, modify, and evaluate products before manufacturing them.</p>
+
+<p>Traditional manufacturing can require expensive equipment and tooling, especially when developing new products. However, 3D printing allows engineers to create prototypes directly from digital models.</p>
+
+<p>The main objectives of this project are:</p>
+
+<ul>
+<li>Design a functional perfume bottle cap.</li>
+<li>Manufacture a physical prototype using 3D printing.</li>
+<li>Understand the relationship between digital design and physical manufacturing.</li>
+<li>Apply lean manufacturing principles.</li>
+<li>Identify and reduce manufacturing waste.</li>
+<li>Improve product quality and manufacturing efficiency.</li>
+<li>Support sustainable product development.</li>
+<li>Integrate design, production, inventory, and quality control systems.</li>
+</ul>
+
+</section>
+
+<!-- SECTION 3 -->
+
+<section class="report-section" id="design">
+
+<h2>3. Product Design and Manufacturing Process</h2>
+
+<p>The purpose of this project was to design and manufacture a perfume bottle cap using 3D modeling and additive manufacturing technology.</p>
+
+<p>The digital design features a tapered geometric exterior with flat and curved surfaces and a hollow circular cavity intended to fit over the perfume bottle sprayer. The main design considerations were functionality, appearance, simplicity, and material efficiency.</p>
+
+<p>After completing the digital design, the model was prepared for manufacturing using an STL file. The digital model was then used to manufacture the physical perfume bottle cap through 3D printing at the NJIT Makerspace.</p>
+
+<p>Additive manufacturing produces physical objects by building material layer by layer. Unlike traditional subtractive manufacturing, which removes material from a larger piece, additive manufacturing can reduce unnecessary material consumption.</p>
+
+<p>The perfume bottle cap represents a prototype that can be evaluated and improved before beginning large-scale manufacturing.</p>
+
+<p>For Yasso Green Inc., this technology can help develop customized perfume bottle caps, evaluate different shapes and dimensions, reduce development costs, and improve product quality.</p>
+
+<p>Through this project, I gained practical experience in connecting computer graphics with physical manufacturing. I also developed a better understanding of how digital design, rapid prototyping, quality control, and sustainable engineering can work together to improve industrial manufacturing processes.</p>
+
+</section>
+
+<!-- SECTION 4 -->
+
+<section class="report-section" id="certificates">
+
+<h2>4. NJIT Makerspace Certificates</h2>
+
+<div class="figure-placeholder">
+
+<h3>MAKE 101 – Makerspace Safety Training</h3>
+
+<img class="figure-image"
+src="a5-image-1.png"
+alt="MAKE 101 Makerspace Safety Training Certificate">
+
+</div>
+
+<div class="figure-placeholder">
+
+<h3>MAKE 102 – CNC Laser Cutting Training</h3>
+
+<img class="figure-image"
+src="a5-image-2.png"
+alt="MAKE 102 CNC Laser Cutting Certificate">
+
+</div>
+
+<div class="figure-placeholder">
+
+<h3>MAKE 103 – 3D Printing Training</h3>
+
+<img class="figure-image"
+src="a5-image-3.png"
+alt="MAKE 103 3D Printing Certificate">
+
+</div>
+
+</section>
+
+<!-- SECTION 5 -->
+
+<section class="report-section" id="pictures">
+
+<h2>5. Product Documentation</h2>
+
+<div class="figure-placeholder">
+
+<h3>Figure 1. Digital 3D Model of the Perfume Bottle Cap</h3>
+
+<img class="figure-image"
+src="a5-image-4.png"
+alt="Digital 3D model of perfume bottle cap">
+
+<p class="description">The digital model shows the tapered geometric exterior before manufacturing. Computer graphics allow engineers to visualize and evaluate product geometry.</p>
+
+</div>
+
+<div class="figure-placeholder">
+
+<h3>Figure 2. 3D Printing Preparation and Manufacturing Settings</h3>
+
+<img class="figure-image"
+src="a5-image-5.png"
+alt="3D printing software and manufacturing settings">
+
+<p class="description">The preparation screenshot shows the Afinia H+1 (HS) printer profile, Afinia PLA filament, a 0.4 mm nozzle, 0.2 mm layer height and first layer height, aligned seam, and enabled precise wall setting. These are the selected settings shown in the software.</p>
+
+</div>
+
+<div class="figure-placeholder">
+
+<h3>Figure 3. Final Manufactured Perfume Bottle Cap</h3>
+
+<div class="photo-grid">
+
+<img src="a5-image-6.png" alt="Manufactured perfume bottle cap view 1">
+
+<img src="a5-image-7.png" alt="Manufactured perfume bottle cap view 2">
+
+<img src="a5-image-8.png" alt="Manufactured perfume bottle cap view 3">
+
+<img src="a5-image-9.png" alt="Manufactured perfume bottle cap view 4">
+
+</div>
+
+<p class="description">The finished orange prototype has a tapered geometric exterior and hollow circular interior. Visible layer lines and minor surface irregularities suggest opportunities to improve print orientation and layer height. Dimensional accuracy, fit and durability still require physical testing.</p>
+
+</div>
+
+</section>
+
+<!-- SECTION 6 -->
+
+<section class="report-section" id="product-analysis">
+
+<h2>6. Product and Process Design Analysis</h2>
+
+<p>The perfume bottle cap was selected because it is an important component of perfume packaging. It protects the sprayer, improves product appearance, and contributes to the overall customer experience.</p>
+
+<p>The following design requirements were considered:</p>
+
+<div class="table-wrapper">
+
+<table>
+
+<tr>
+<th>Design Requirement</th>
+<th>Purpose</th>
+</tr>
+
+<tr>
+<td>Functionality</td>
+<td>Protect the perfume bottle sprayer</td>
+</tr>
+
+<tr>
+<td>Dimensional Accuracy</td>
+<td>Provide an appropriate fit</td>
+</tr>
+
+<tr>
+<td>Appearance</td>
+<td>Improve the visual quality of the perfume bottle</td>
+</tr>
+
+<tr>
+<td>Material Efficiency</td>
+<td>Reduce unnecessary material consumption</td>
+</tr>
+
+<tr>
+<td>Durability</td>
+<td>Withstand repeated handling</td>
+</tr>
+
+<tr>
+<td>Manufacturability</td>
+<td>Simplify the production process</td>
+</tr>
+
+<tr>
+<td>Sustainability</td>
+<td>Support reuse and waste reduction</td>
+</tr>
+
+</table>
+
+</div>
+
+<p>The digital design can be modified without requiring expensive manufacturing tools. This allows Yasso Green Inc. to develop multiple product designs and evaluate them before mass production.</p>
+
+</section>
+
+<!-- SECTION 7 -->
+
+<section class="report-section" id="process-flow">
+
+<h2>7. Manufacturing Process Flow</h2>
+
+<p>The manufacturing process connects product design, digital preparation, production, and quality inspection.</p>
+
+<div class="flowchart">
+
+<div class="flow-step">Product Concept</div>
+<div class="arrow">↓</div>
+
+<div class="flow-step">3D Computer-Aided Design</div>
+<div class="arrow">↓</div>
+
+<div class="flow-step">Design Review</div>
+<div class="arrow">↓</div>
+
+<div class="flow-step">STL File Preparation</div>
+<div class="arrow">↓</div>
+
+<div class="flow-step">3D Printing Preparation</div>
+<div class="arrow">↓</div>
+
+<div class="flow-step">Physical Manufacturing</div>
+<div class="arrow">↓</div>
+
+<div class="flow-step">Product Inspection</div>
+<div class="arrow">↓</div>
+
+<div class="flow-step">Fit and Function Evaluation</div>
+<div class="arrow">↓</div>
+
+<div class="flow-step">Design Improvement or Final Approval</div>
+
+</div>
+
+<p>If a defect is identified during inspection, the design can be modified and another prototype can be manufactured.</p>
+
+<p>This feedback system supports continuous improvement and reduces the risk of producing defective products on a larger scale.</p>
+
+</section>
+
+<!-- SECTION 8 -->
+
+<section class="report-section" id="lean">
+
+<h2>8. Lean Manufacturing Process Design</h2>
+
+<p>Lean manufacturing focuses on eliminating activities that do not add value to a product.</p>
+
+<p>For Yasso Green Inc., lean manufacturing can improve perfume bottle cap production by reducing unnecessary movements, waiting time, material consumption, production errors, and excess inventory.</p>
+
+<p>The proposed lean manufacturing process includes:</p>
+
+<ul>
+<li>Reviewing product dimensions before manufacturing.</li>
+<li>Organizing digital design files.</li>
+<li>Preparing materials before production.</li>
+<li>Using standardized manufacturing procedures.</li>
+<li>Reducing unnecessary transportation and handling.</li>
+<li>Inspecting products immediately after manufacturing.</li>
+<li>Correcting design problems before large-scale production.</li>
+</ul>
+
+<p>These improvements can reduce production costs while maintaining product quality.</p>
+
+</section>
+
+<!-- SECTION 9 -->
+
+<section class="report-section" id="participation">
+
+<h2>9. Participation in the Manufacturing Process</h2>
+
+<p>This project provided an opportunity to participate in a practical manufacturing activity rather than studying manufacturing concepts only through textbooks.</p>
+
+<p>My participation involved developing the product concept, preparing the digital design, and producing a physical perfume bottle cap using the NJIT Makerspace.</p>
+
+<p>The project demonstrated the importance of preparation, equipment availability, manufacturing instructions, and coordination between different production activities.</p>
+
+<p>It also helped me understand how industrial engineers can identify problems and improve manufacturing processes through practical experience.</p>
+
+</section>
+
+<!-- SECTION 10 -->
+
+<section class="report-section" id="quality">
+
+<h2>10. Quality Control and Process Evaluation</h2>
+
+<p>Quality control is necessary to ensure that manufactured products meet their design requirements.</p>
+
+<p>For the perfume bottle cap, the proposed quality inspection procedure includes the following:</p>
+
+<div class="table-wrapper">
+
+<table>
+
+<tr>
+<th>Inspection Area</th>
+<th>Quality Requirement</th>
+<th>Inspection Method</th>
+</tr>
+
+<tr>
+<td>External Dimensions</td>
+<td>Match the design specifications</td>
+<td>Digital caliper</td>
+</tr>
+
+<tr>
+<td>Internal Dimensions</td>
+<td>Fit the perfume bottle sprayer</td>
+<td>Digital caliper</td>
+</tr>
+
+<tr>
+<td>Surface Quality</td>
+<td>No major visible defects</td>
+<td>Visual inspection</td>
+</tr>
+
+<tr>
+<td>Structural Quality</td>
+<td>No visible cracks or separation</td>
+<td>Visual inspection</td>
+</tr>
+
+<tr>
+<td>Functionality</td>
+<td>Easy installation and removal</td>
+<td>Functional test</td>
+</tr>
+
+<tr>
+<td>Appearance</td>
+<td>Consistent shape and finish</td>
+<td>Visual inspection</td>
+</tr>
+
+</table>
+
+</div>
+
+<p>If the product does not meet the required specifications, the digital model or manufacturing parameters should be reviewed before another prototype is produced.</p>
+
+<p>This quality control process can help prevent defective products from reaching customers.</p>
+
+</section>
+
+<!-- SECTION 11 -->
+
+<section class="report-section" id="disassembly">
+
+<h2>11. Design for Assembly and Disassembly</h2>
+
+<p>Design for assembly focuses on making products easier to assemble, while design for disassembly focuses on making products easier to separate, repair, replace, or recycle.</p>
+
+<p>The perfume bottle cap is a relatively simple component that can be designed as a single part.</p>
+
+<p>Its proposed design advantages include:</p>
+
+<ul>
+<li>Simple installation on the perfume bottle.</li>
+<li>Easy removal when the customer uses the perfume.</li>
+<li>Reduced need for additional fasteners.</li>
+<li>Fewer individual components.</li>
+<li>Easy replacement if the cap becomes damaged.</li>
+<li>Potential reuse with compatible refillable perfume bottles.</li>
+</ul>
+
+<p>A removable perfume bottle cap supports sustainable product development because customers can replace the cap without replacing the entire perfume bottle.</p>
+
+</section>
+
+<!-- SECTION 12 -->
+
+<section class="report-section" id="sustainability">
+
+<h2>12. Sustainable Design and Remanufacturing</h2>
+
+<p>Sustainability is an important objective of Yasso Green Inc.</p>
+
+<p>The company can use additive manufacturing to develop prototypes while reducing unnecessary material consumption and avoiding expensive prototype molds.</p>
+
+<p>The proposed sustainable manufacturing strategies include:</p>
+
+<ul>
+<li>Manufacturing prototypes only when needed.</li>
+<li>Reducing unnecessary material thickness while maintaining strength.</li>
+<li>Minimizing support material where possible.</li>
+<li>Reusing compatible perfume bottle components.</li>
+<li>Separating recyclable materials.</li>
+<li>Reducing defective production.</li>
+<li>Using digital design modifications instead of producing unnecessary physical samples.</li>
+<li>Evaluating energy consumption during manufacturing.</li>
+</ul>
+
+<p>A damaged perfume bottle cap can potentially be replaced individually while the remaining perfume bottle components continue to be used.</p>
+
+<p>This approach supports product reuse, waste reduction, and more responsible manufacturing.</p>
+
+</section>
+
+<!-- SECTION 13 -->
+
+<section class="report-section" id="waste">
+
+<h2>13. Identification of the Eight Types of Manufacturing Waste</h2>
+
+<p>The eight types of lean manufacturing waste can be identified and analyzed within the perfume bottle cap manufacturing process.</p>
+
+<div class="table-wrapper">
+
+<table>
+
+<tr>
+<th>Type of Waste</th>
+<th>Potential Problem</th>
+<th>Proposed Improvement</th>
+</tr>
+
+<tr>
+<td>Transportation</td>
+<td>Moving materials between unnecessary locations</td>
+<td>Store materials near manufacturing equipment</td>
+</tr>
+
+<tr>
+<td>Inventory</td>
+<td>Purchasing excessive printing materials</td>
+<td>Purchase materials based on production demand</td>
+</tr>
+
+<tr>
+<td>Motion</td>
+<td>Employees searching for tools and equipment</td>
+<td>Organize workstations using 5S</td>
+</tr>
+
+<tr>
+<td>Waiting</td>
+<td>Waiting for machines, materials, or design approval</td>
+<td>Schedule production and prepare files in advance</td>
+</tr>
+
+<tr>
+<td>Overproduction</td>
+<td>Manufacturing more caps than required</td>
+<td>Produce according to actual demand</td>
+</tr>
+
+<tr>
+<td>Overprocessing</td>
+<td>Adding unnecessary features or finishing operations</td>
+<td>Simplify the product design</td>
+</tr>
+
+<tr>
+<td>Defects</td>
+<td>Incorrect dimensions or poor surface quality</td>
+<td>Review designs and perform quality inspections</td>
+</tr>
+
+<tr>
+<td>Skills</td>
+<td>Not using employee knowledge and technical abilities</td>
+<td>Provide training and encourage improvement suggestions</td>
+</tr>
+
+</table>
+
+</div>
+
+<p>Eliminating these wastes can improve productivity, reduce manufacturing costs, and support sustainable production.</p>
+
+</section>
+
+<!-- SECTION 14 -->
+
+<section class="report-section" id="redesign">
+
+<h2>14. Process Redesign to Eliminate Waste</h2>
+
+<p>The manufacturing process can be redesigned by identifying activities that do not add value.</p>
+
+<h3>Traditional Process</h3>
+
+<ol>
+<li>Create the product design.</li>
+<li>Search for manufacturing materials.</li>
+<li>Wait for equipment availability.</li>
+<li>Prepare the manufacturing equipment.</li>
+<li>Manufacture the prototype.</li>
+<li>Identify design or manufacturing problems.</li>
+<li>Modify the design.</li>
+<li>Repeat manufacturing.</li>
+<li>Inspect the final product.</li>
+</ol>
+
+<h3>Improved Lean Process</h3>
+
+<ol>
+<li>Create and review the digital design.</li>
+<li>Verify dimensions before manufacturing.</li>
+<li>Prepare materials and schedule equipment in advance.</li>
+<li>Manufacture the prototype.</li>
+<li>Perform immediate quality inspection.</li>
+<li>Approve the product or provide design feedback.</li>
+</ol>
+
+<p>The improved process reduces unnecessary waiting, material handling, repeated manufacturing, and excessive processing.</p>
+
+</section>
+
+<!-- SECTION 15 -->
+
+<section class="report-section" id="integration">
+
+<h2>15. Integration of Manufacturing Systems</h2>
+
+<p>System integration allows different departments and manufacturing activities to communicate and share information.</p>
+
+<p>For Yasso Green Inc., the proposed integrated manufacturing system includes five main areas:</p>
+
+<div class="table-wrapper">
+
+<table>
+
+<tr>
+<th>System</th>
+<th>Responsibility</th>
+</tr>
+
+<tr>
+<td>Product Design</td>
+<td>Create and update digital models</td>
+</tr>
+
+<tr>
+<td>Inventory Management</td>
+<td>Monitor materials and available components</td>
+</tr>
+
+<tr>
+<td>Production</td>
+<td>Manufacture perfume bottle caps</td>
+</tr>
+
+<tr>
+<td>Quality Control</td>
+<td>Inspect products and identify defects</td>
+</tr>
+
+<tr>
+<td>Management</td>
+<td>Monitor costs, efficiency, and production performance</td>
+</tr>
+
+</table>
+
+</div>
+
+<p>The product design department provides manufacturing specifications to the production department.</p>
+
+<p>Inventory management ensures that the required materials are available. Quality control evaluates the finished products and provides feedback to the design and production departments.</p>
+
+<p>Management uses this information to identify improvement opportunities and support decision-making.</p>
+
+<p>This integrated system helps prevent communication problems, unnecessary production delays, and manufacturing errors.</p>
+
+</section>
+
+<!-- SECTION 16 -->
+
+<section class="report-section" id="quality-redesign">
+
+<h2>16. Process Redesign to Improve Quality</h2>
+
+<p>The manufacturing process can be improved by identifying potential quality problems before production begins.</p>
+
+<div class="table-wrapper">
+
+<table>
+
+<tr>
+<th>Potential Quality Problem</th>
+<th>Possible Cause</th>
+<th>Proposed Improvement</th>
+</tr>
+
+<tr>
+<td>Incorrect cap dimensions</td>
+<td>Incorrect digital measurements</td>
+<td>Verify dimensions before printing</td>
+</tr>
+
+<tr>
+<td>Poor surface finish</td>
+<td>Inappropriate manufacturing settings</td>
+<td>Review printing parameters</td>
+</tr>
+
+<tr>
+<td>Weak structure</td>
+<td>Insufficient wall thickness</td>
+<td>Improve structural design</td>
+</tr>
+
+<tr>
+<td>Poor bottle fit</td>
+<td>Incorrect internal dimensions</td>
+<td>Measure the bottle and adjust the design</td>
+</tr>
+
+<tr>
+<td>Excessive material consumption</td>
+<td>Inefficient product geometry</td>
+<td>Optimize the digital model</td>
+</tr>
+
+<tr>
+<td>Inconsistent products</td>
+<td>Lack of standardized procedures</td>
+<td>Use documented manufacturing instructions</td>
+</tr>
+
+</table>
+
+</div>
+
+<p>The proposed quality improvements focus on preventing defects instead of correcting them after manufacturing.</p>
+
+<p>This approach can reduce rework, improve customer satisfaction, and lower production costs.</p>
+
+</section>
+
+<!-- SECTION 17 -->
+
+<section class="report-section" id="risk">
+
+<h2>17. Manufacturing Risk Analysis</h2>
+
+<p>Risk analysis helps industrial engineers identify potential problems and develop preventive actions.</p>
+
+<div class="table-wrapper">
+
+<table>
+
+<tr>
+<th>Potential Risk</th>
+<th>Possible Effect</th>
+<th>Preventive Action</th>
+</tr>
+
+<tr>
+<td>Incorrect design dimensions</td>
+<td>Cap does not fit the bottle</td>
+<td>Review measurements before manufacturing</td>
+</tr>
+
+<tr>
+<td>Manufacturing equipment failure</td>
+<td>Production delays</td>
+<td>Follow equipment maintenance procedures</td>
+</tr>
+
+<tr>
+<td>Incorrect printing settings</td>
+<td>Poor product quality</td>
+<td>Verify manufacturing parameters</td>
+</tr>
+
+<tr>
+<td>Hot equipment surfaces</td>
+<td>Employee injury</td>
+<td>Follow Makerspace safety procedures</td>
+</tr>
+
+<tr>
+<td>Material shortage</td>
+<td>Production interruption</td>
+<td>Monitor material inventory</td>
+</tr>
+
+<tr>
+<td>Product damage</td>
+<td>Increased manufacturing waste</td>
+<td>Use appropriate handling procedures</td>
+</tr>
+
+<tr>
+<td>Incorrect digital file</td>
+<td>Manufacturing the wrong design</td>
+<td>Use file identification and version control</td>
+</tr>
+
+</table>
+
+</div>
+
+<p>These preventive actions can improve workplace safety, product quality, and manufacturing reliability.</p>
+
+</section>
+
+<!-- SECTION 18 -->
+
+<section class="report-section" id="time">
+
+<h2>18. Estimated Time Savings</h2>
+
+<p>To demonstrate the potential benefits of lean manufacturing, an estimated time comparison was developed between a traditional manufacturing process and an improved process.</p>
+
+<p>The following values represent an illustrative engineering scenario rather than actual measured production times.</p>
+
+<div class="table-wrapper">
+
+<table>
+
+<tr>
+<th>Manufacturing Activity</th>
+<th>Traditional Process (Minutes)</th>
+<th>Improved Process (Minutes)</th>
+<th>Time Saved (Minutes)</th>
+</tr>
+
+<tr>
+<td>Product Design</td>
+<td>25</td>
+<td>20</td>
+<td>5</td>
+</tr>
+
+<tr>
+<td>Material Preparation</td>
+<td>10</td>
+<td>5</td>
+<td>5</td>
+</tr>
+
+<tr>
+<td>Equipment Preparation</td>
+<td>15</td>
+<td>10</td>
+<td>5</td>
+</tr>
+
+<tr>
+<td>Waiting Time</td>
+<td>20</td>
+<td>5</td>
+<td>15</td>
+</tr>
+
+<tr>
+<td>3D Printing</td>
+<td>45</td>
+<td>45</td>
+<td>0</td>
+</tr>
+
+<tr>
+<td>Quality Inspection</td>
+<td>10</td>
+<td>5</td>
+<td>5</td>
+</tr>
+
+<tr>
+<td>Rework and Corrections</td>
+<td>15</td>
+<td>5</td>
+<td>10</td>
+</tr>
+
+<tr>
+<th>Total</th>
+<th>140</th>
+<th>95</th>
+<th>45</th>
+</tr>
+
+</table>
+
+</div>
+
+<div class="calculation">
+
+<h3>Time Savings Calculation</h3>
+
+<p>Time Saved = Original Process Time − Improved Process Time</p>
+
+<p>Time Saved = 140 − 95</p>
+
+<p class="result">Time Saved = 45 Minutes</p>
+
+<p>Percentage Improvement = (Time Saved ÷ Original Process Time) × 100</p>
+
+<p>Percentage Improvement = (45 ÷ 140) × 100</p>
+
+<p class="result">Percentage Improvement = 32.14%</p>
+
+</div>
+
+<p>The proposed lean manufacturing process could reduce the total processing time by approximately 32.14% under these assumed conditions.</p>
+
+<p>The improvement mainly results from reduced waiting, better preparation, and fewer corrections rather than increasing the actual printing speed.</p>
+
+<p>Actual production measurements would be required to validate these estimated savings.</p>
+
+</section>
+
+<!-- SECTION 19 -->
+
+<section class="report-section" id="inventory">
+
+<h2>19. Store and Inventory Management Analysis</h2>
+
+<p>Effective inventory management ensures that manufacturing materials and components are available when needed without creating excessive inventory.</p>
+
+<p>For Yasso Green Inc., inventory may include:</p>
+
+<ul>
+<li>3D printing materials.</li>
+<li>Perfume bottles.</li>
+<li>Perfume bottle caps.</li>
+<li>Sprayers and dispensing components.</li>
+<li>Packaging materials.</li>
+<li>Finished products.</li>
+</ul>
+
+<p>The company can use a digital inventory management system to monitor material quantities, consumption, and purchasing requirements.</p>
+
+<h3>Proposed Inventory Management Strategies</h3>
+
+<p><strong>Just-in-Time Production:</strong> Manufacture products according to actual demand to reduce excessive inventory.</p>
+
+<p><strong>FIFO:</strong> Use older compatible inventory before newer inventory when appropriate.</p>
+
+<p><strong>Visual Inventory Control:</strong> Use labels and color-coded indicators to identify material availability.</p>
+
+<p><strong>Reorder Point:</strong> Establish minimum inventory levels to prevent material shortages.</p>
+
+<p><strong>Digital Tracking:</strong> Record material consumption and finished product quantities.</p>
+
+<div class="calculation">
+
+<h3>Sample Reorder Point Calculation</h3>
+
+<p>Assume that Yasso Green Inc. uses 20 perfume bottle caps per day, the replenishment lead time is three days, and the company maintains 10 additional caps as safety stock.</p>
+
+<p>Reorder Point = Daily Demand × Lead Time + Safety Stock</p>
+
+<p>Reorder Point = (20 × 3) + 10</p>
+
+<p class="result">Reorder Point = 70 Caps</p>
+
+</div>
+
+<p>Under these assumed conditions, the company should begin replenishment when inventory reaches 70 caps.</p>
+
+<p>This approach can reduce the risk of production interruptions and unnecessary inventory costs.</p>
+
+</section>
+
+<!-- SECTION 20 -->
+
+<section class="report-section" id="assembly">
+
+<h2>20. Assembly and Construction Analysis</h2>
+
+<p>The perfume bottle cap is intended to be manufactured as a single component using additive manufacturing.</p>
+
+<p>A single-component design can reduce assembly complexity because it does not require multiple small parts or additional fasteners.</p>
+
+<p>The proposed construction process includes:</p>
+
+<ol>
+<li>Prepare the digital model.</li>
+<li>Verify product geometry.</li>
+<li>Prepare the manufacturing file.</li>
+<li>Manufacture the physical cap.</li>
+<li>Remove the finished product safely.</li>
+<li>Inspect the product.</li>
+<li>Evaluate compatibility with the perfume bottle.</li>
+<li>Approve the product or modify the design.</li>
+</ol>
+
+<p>The main advantages of this construction method include reduced assembly requirements, flexible product customization, simplified prototyping, and easier design modifications.</p>
+
+<p>For future commercial production, Yasso Green Inc. can compare additive manufacturing with injection molding to determine the most appropriate manufacturing method based on production volume, cost, material properties, and quality requirements.</p>
+
+</section>
+
+<!-- SECTION 21 -->
+
+<section class="report-section" id="5s">
+
+<h2>21. Application of the 5S Method</h2>
+
+<p>The 5S method can improve workplace organization, safety, and manufacturing efficiency.</p>
+
+<div class="table-wrapper">
+
+<table>
+
+<tr>
+<th>5S Principle</th>
+<th>Application at Yasso Green Inc.</th>
+</tr>
+
+<tr>
+<td>Sort</td>
+<td>Remove unnecessary tools and materials</td>
+</tr>
+
+<tr>
+<td>Set in Order</td>
+<td>Organize tools, materials, and digital files</td>
+</tr>
+
+<tr>
+<td>Shine</td>
+<td>Maintain clean manufacturing workstations</td>
+</tr>
+
+<tr>
+<td>Standardize</td>
+<td>Establish consistent manufacturing and inspection procedures</td>
+</tr>
+
+<tr>
+<td>Sustain</td>
+<td>Maintain improvements through training and regular inspections</td>
+</tr>
+
+</table>
+
+</div>
+
+<p>Applying 5S can reduce unnecessary employee movement, improve workplace safety, and support consistent product quality.</p>
+
+</section>
+
+<!-- SECTION 22 -->
+
+<section class="report-section" id="standards">
+
+<h2>22. Engineering Standards and Ethical Considerations</h2>
+
+<p>Yasso Green Inc. can use internationally recognized engineering and management standards to support responsible manufacturing.</p>
+
+<h3>ISO 9001 – Quality Management Systems</h3>
+
+<p>Supports consistent manufacturing procedures, quality control, customer satisfaction, and continuous improvement.</p>
+
+<h3>ISO 14001 – Environmental Management Systems</h3>
+
+<p>Supports environmental responsibility, waste reduction, resource efficiency, and sustainable manufacturing practices.</p>
+
+<h3>ISO 45001 – Occupational Health and Safety Management Systems</h3>
+
+<p>Supports workplace safety, risk identification, and the prevention of employee injuries.</p>
+
+<h3>ISO/ASTM 52900 – Additive Manufacturing</h3>
+
+<p>Provides general principles and terminology related to additive manufacturing technologies.</p>
+
+<p>Ethical engineering responsibilities include maintaining workplace safety, reporting manufacturing results accurately, respecting intellectual property, avoiding misleading product claims, and reducing unnecessary environmental impacts.</p>
+
+<p>These standards represent recommended practices for the virtual company and do not imply that Yasso Green Inc. has obtained formal certification.</p>
+
+</section>
+
+<!-- SECTION 23 -->
+
+<section class="report-section" id="improvement">
+
+<h2>23. Continuous Quality Improvement</h2>
+
+<p>Continuous improvement allows manufacturing companies to improve their products and processes over time.</p>
+
+<p>Yasso Green Inc. can apply the Plan-Do-Check-Act cycle.</p>
+
+<div class="flowchart">
+
+<div class="flow-step">PLAN</div>
+
+<p>Identify product requirements and potential manufacturing problems.</p>
+
+<div class="arrow">↓</div>
+
+<div class="flow-step">DO</div>
+
+<p>Develop the digital design and manufacture the prototype.</p>
+
+<div class="arrow">↓</div>
+
+<div class="flow-step">CHECK</div>
+
+<p>Inspect the product and evaluate its quality and functionality.</p>
+
+<div class="arrow">↓</div>
+
+<div class="flow-step">ACT</div>
+
+<p>Modify the design or manufacturing process based on inspection results.</p>
+
+<div class="arrow">↻</div>
+
+</div>
+
+<p>Repeating this cycle can improve product quality, reduce manufacturing waste, and increase production efficiency.</p>
+
+</section>
+
+<!-- SECTION 24 -->
+
+<section class="report-section" id="company">
+
+<h2>24. Application to Yasso Green Inc.</h2>
+
+<p>The knowledge gained from this project can be applied directly to my virtual company.</p>
+
+<p>Yasso Green Inc. can use 3D modeling and additive manufacturing to develop new perfume bottle cap designs before investing in expensive production equipment.</p>
+
+<p>The company can also use digital manufacturing to develop customized packaging components, evaluate product compatibility, and improve product appearance.</p>
+
+<p>Integrating computer graphics, lean manufacturing, inventory management, quality control, and sustainable engineering can help the company reduce production costs and improve customer satisfaction.</p>
+
+<p>This project demonstrates how industrial engineering principles can support both product development and manufacturing management.</p>
+
+</section>
+
+<!-- SECTION 25 -->
+
+<section class="report-section" id="lessons">
+
+<h2>25. Lessons Learned</h2>
+
+<p>Through this assignment, I learned that computer graphics are not limited to creating visual presentations. They can also be used to develop real products and support manufacturing processes.</p>
+
+<p>I gained a better understanding of how digital designs can be transformed into physical products using additive manufacturing.</p>
+
+<p>I also learned the importance of dimensional accuracy, process planning, quality inspection, material efficiency, workplace safety, and continuous improvement.</p>
+
+<p>The project helped me understand how industrial engineers can integrate different manufacturing activities to improve productivity and sustainability.</p>
+
+<p>These skills can be applied to future engineering projects and real-world manufacturing environments.</p>
+
+</section>
+
+<!-- SECTION 26 -->
+
+<section class="report-section" id="conclusion">
+
+<h2>26. Conclusion</h2>
+
+<p>Assignment 5 provided a practical opportunity to connect computer graphics with industrial engineering and modern manufacturing technologies.</p>
+
+<p>By designing and manufacturing a perfume bottle cap, I demonstrated how computer-aided design and additive manufacturing can support product development.</p>
+
+<p>The project also explored lean manufacturing, the eight types of waste, inventory management, quality control, risk analysis, sustainable manufacturing, system integration, and process improvement.</p>
+
+<p>The proposed manufacturing improvements demonstrate how Yasso Green Inc. could reduce unnecessary activities, improve product quality, and increase manufacturing efficiency.</p>
+
+<p>Overall, this assignment helped me develop practical engineering knowledge that can be applied to future product development, manufacturing, and industrial engineering projects.</p>
+
+</section>
+
+<!-- SECTION 27 -->
+
+<section class="report-section" id="references">
+
+<h2>27. References</h2>
+
+<ol>
+
+<li>
+NJIT Makerspace –
+<a class="article-link"
+href="https://makerspace.njit.edu/"
+target="_blank"
+rel="noopener noreferrer">
+https://makerspace.njit.edu/
+</a>
+</li>
+
+<li>
+Autodesk Tinkercad –
+<a class="article-link"
+href="https://www.tinkercad.com/"
+target="_blank"
+rel="noopener noreferrer">
+https://www.tinkercad.com/
+</a>
+</li>
+
+<li>
+International Organization for Standardization –
+<a class="article-link"
+href="https://www.iso.org/"
+target="_blank"
+rel="noopener noreferrer">
+https://www.iso.org/
+</a>
+</li>
+
+<li>
+Lean Enterprise Institute –
+<a class="article-link"
+href="https://www.lean.org/"
+target="_blank"
+rel="noopener noreferrer">
+https://www.lean.org/
+</a>
+</li>
+
+<li>
+American Society for Quality –
+<a class="article-link"
+href="https://asq.org/"
+target="_blank"
+rel="noopener noreferrer">
+https://asq.org/
+</a>
+</li>
+
+<li>Professor Paul Ranky – IE 203 Computer Graphics course materials, Fall 2026.</li>
+
+</ol>
+
+</section>
+
+<!-- SECTION 28 -->
+
+<section class="report-section" id="articles">
+
+<h2>28. Social Networking and Technical Article Discussions</h2>
+
+<!-- ARTICLE 1 -->
+
+<h3>Article 1: India's Largest Utility Signs PPA With Virginia-Based Solar Group, Will Use Advanced CSP Technology</h3>
+
+<div class="source-info">
+
+<strong>Source:</strong> POWER Magazine<br>
+
+<strong>Article Link:</strong>
+
+<a class="article-link"
+href="https://www.powermag.com/indias-largest-utility-signs-ppa-with-virginia-based-solar-group-will-use-advanced-csp-technology/"
+target="_blank"
+rel="noopener noreferrer">
+Read Original Article
+</a>
+
+</div>
+
+<h3>Executive Summary</h3>
+
+<p>This article explains how India's largest electric utility is working with 247 Solar to implement advanced solar power technology. I learned how renewable energy can improve energy efficiency and reduce environmental impacts. Yasso Green Inc. could apply similar principles by using renewable energy to operate manufacturing equipment, reduce energy waste, and support sustainable production. A classmate discussion could focus on reducing energy waste in manufacturing.</p>
+
+<hr>
+
+<!-- ARTICLE 2 -->
+
+<h3>Article 2: From Underground Heat to Reliable Power: Engineering Geothermal for the Field</h3>
+
+<div class="source-info">
+
+<strong>Source:</strong> POWER Magazine<br>
+
+<strong>Article Link:</strong>
+
+<a class="article-link"
+href="https://www.powermag.com/from-underground-heat-to-reliable-power-engineering-geothermal-for-the-field/"
+target="_blank"
+rel="noopener noreferrer">
+Read Original Article
+</a>
+
+</div>
+
+<h3>Executive Summary</h3>
+
+<p>This article explains how geothermal technology converts underground heat into reliable electricity. It highlights the importance of equipment selection, quality testing, and preventive maintenance. Yasso Green Inc. could apply these engineering principles by testing equipment before production, reducing manufacturing defects, improving operational reliability, and supporting environmental sustainability. A classmate discussion could focus on how preventive maintenance improves reliability.</p>
+
+<hr>
+
+<!-- ARTICLE 3 -->
+
+<h3>Article 3: Reinvention Award Finalist: Moneypoint Synchronous Condenser</h3>
+
+<div class="source-info">
+
+<strong>Source:</strong> POWER Magazine<br>
+
+<strong>Article Link:</strong>
+
+<a class="article-link"
+href="https://www.powermag.com/reinvention-award-finalist-moneypoint-synchronous-condenser/"
+target="_blank"
+rel="noopener noreferrer">
+Read Original Article
+</a>
+
+</div>
+
+<h3>Executive Summary</h3>
+
+<p>This article explains how Siemens Energy helped transform a former coal-fired power station in Ireland into a renewable energy hub. The synchronous condenser technology improves power grid stability and supports greater use of wind energy. Yasso Green Inc. could apply similar sustainability principles by modernizing existing equipment, reusing resources, reducing energy waste, and improving manufacturing efficiency. A classmate discussion could focus on reusing existing equipment and improving energy efficiency.</p>
+
+</section>
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+<p>🎀 ♡ ✧ ♡ 🎀</p>
+
+<p><strong>Yasso Green Inc.</strong></p>
+
+<p>Yasmeen Mohamed | IE 203 – Computer Graphics</p>
+
+<p>New Jersey Institute of Technology</p>
+
+<p>Fall 2026</p>
+
+<a class="back" href="index.html">
+    ← Back to Assignments
+</a>
+
+</div>
+
+</div>
+</div>
+
+<script>
+
+/* FAIRY LIGHTS */
+
+const fairyLights = document.getElementById("fairyLights");
+
+for (let i = 0; i < 14; i++) {
+    const bulb = document.createElement("span");
+    bulb.className = "bulb";
+    fairyLights.appendChild(bulb);
+}
+
+/* FLOATING DECORATIONS */
+
+const decorations = document.getElementById("decorations");
+
+const decorationItems = [
+    ["🎀", "bow", "30px", "25px", "auto"],
+    ["🎀", "bow", "30px", "auto", "25px"],
+    ["🎀", "bow", "520px", "30px", "auto"],
+    ["🎀", "bow", "850px", "auto", "30px"],
+    ["🎀", "bow", "1200px", "28px", "auto"],
+    ["🎀", "bow", "1500px", "auto", "28px"],
+    ["🦋", "butterfly", "160px", "35px", "auto"],
+    ["🦋", "butterfly", "340px", "auto", "35px"],
+    ["🦋", "butterfly", "700px", "30px", "auto"],
+    ["🦋", "butterfly", "1080px", "auto", "35px"],
+    ["🦋", "butterfly", "1380px", "35px", "auto"],
+    ["🌸", "flower", "240px", "30px", "auto"],
+    ["🌷", "flower", "610px", "auto", "30px"],
+    ["🌸", "flower", "940px", "30px", "auto"],
+    ["🌷", "flower", "1280px", "auto", "30px"],
+    ["🌸", "flower", "1600px", "30px", "auto"],
+    ["♥", "heart", "100px", "100px", "auto"],
+    ["♡", "heart", "180px", "auto", "90px"],
+    ["♡", "heart", "430px", "28px", "auto"],
+    ["♥", "heart", "540px", "auto", "25px"],
+    ["♥", "heart", "760px", "auto", "35px"],
+    ["♡", "heart", "860px", "35px", "auto"],
+    ["♥", "heart", "1050px", "28px", "auto"],
+    ["♡", "heart", "1180px", "auto", "30px"],
+    ["♥", "heart", "1350px", "28px", "auto"],
+    ["♡", "heart", "1480px", "auto", "28px"],
+    ["♥", "heart", "1650px", "40px", "auto"],
+    ["♡", "heart", "1780px", "auto", "35px"],
+    ["✦", "sparkle", "90px", "auto", "150px"],
+    ["✧", "sparkle", "280px", "100px", "auto"],
+    ["✦", "sparkle", "480px", "auto", "100px"],
+    ["✧", "sparkle", "680px", "90px", "auto"],
+    ["✦", "sparkle", "900px", "auto", "90px"],
+    ["✧", "sparkle", "1120px", "90px", "auto"],
+    ["✦", "sparkle", "1320px", "auto", "100px"],
+    ["✧", "sparkle", "1550px", "100px", "auto"],
+    ["✦", "sparkle", "1750px", "auto", "100px"]
+];
+
+function createDecorations() {
+
+    decorations.innerHTML = "";
+
+    const pageHeight =
+        document.querySelector(".container").scrollHeight;
+
+    for (let offset = 0; offset < pageHeight; offset += 1900) {
+
+        decorationItems.forEach(item => {
+
+            const top = parseInt(item[2]) + offset;
+
+            if (top > pageHeight - 50) return;
+
+            const element = document.createElement("div");
+
+            element.className = "decoration " + item[1];
+
+            element.textContent = item[0];
+
+            element.style.top = top + "px";
+
+            element.style.left = item[3];
+
+            element.style.right = item[4];
+
+            decorations.appendChild(element);
+
+        });
+
+    }
+
+    /* GLITTER DOTS */
+
+    for (let top = 200; top < pageHeight - 50; top += 210) {
+
+        const dot = document.createElement("span");
+
+        dot.className = "glitter-dot";
+
+        dot.style.top = top + "px";
+
+        if (Math.floor(top / 210) % 2 === 0) {
+            dot.style.left = "14%";
+        } else {
+            dot.style.right = "14%";
+        }
+
+        decorations.appendChild(dot);
+
+    }
+
+}
+
+/* FALLING HEARTS */
+
+const heartRain = document.getElementById("heartRain");
+
+for (let i = 0; i < 24; i++) {
+
+    const heart = document.createElement("span");
+
+    heart.className = "falling-heart";
+
+    heart.textContent = i % 2 === 0 ? "♥" : "♡";
+
+    heart.style.left = ((i * 17) % 97) + "%";
+
+    heart.style.fontSize = (14 + (i % 12)) + "px";
+
+    heart.style.animationDelay =
+        ((i * 0.37) % 2.7) + "s";
+
+    heartRain.appendChild(heart);
+
+}
+
+/* IMAGE ERROR HANDLING */
+
+document.querySelectorAll("img").forEach(image => {
+
+    function showPlaceholder() {
+
+        if (image.dataset.failed === "true") return;
+
+        image.dataset.failed = "true";
+
+        const pending = document.createElement("div");
+
+        pending.className = "image-pending";
+
+        pending.textContent =
+            "🎀 " + image.alt + " — Image will be uploaded soon 🎀";
+
+        image.style.display = "none";
+
+        image.insertAdjacentElement("afterend", pending);
+
+    }
+
+    image.addEventListener("error", showPlaceholder);
+
+    if (image.complete && image.naturalWidth === 0) {
+        showPlaceholder();
+    }
+
+});
+
+/* DECORATIONS THROUGHOUT THE ENTIRE PAGE */
+
+createDecorations();
+
+window.addEventListener("load", createDecorations);
+
+window.addEventListener("resize", createDecorations);
+
+</script>
+
+</body>
+</html>
